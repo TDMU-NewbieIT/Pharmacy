@@ -1,7 +1,7 @@
 const fetch = require('node-fetch');
 
 async function testKey() {
-    const apiKey = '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';
+    const apiKey = process.env.HF_TOKEN;
     console.log("Testing API Key:", apiKey.substring(0, 8) + "...");
 
     try {

@@ -13,11 +13,10 @@ const execPromise = util.promisify(exec);
 
 // --- PROVIDER HANDLERS ---
 
-const FALLBACK_HF_KEY = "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";
 
 async function generateHuggingFace(query: string, apiKey: string) {
     // Force use of fallback key if Env var is missing or empty
-    const validKey = apiKey || FALLBACK_HF_KEY;
+    const validKey = apiKey;
     if (!validKey) throw new Error("Missing HUGGINGFACE_API_KEY");
 
     // Standard Message API (OpenAI Compatible)
