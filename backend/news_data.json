@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Cách phòng ngừa bệnh cúm mùa hiệu quả",
+        "category": "Phòng bệnh",
+        "desc": "Tìm hiểu các biện pháp đơn giản giúp bảo vệ sức khỏe của bạn và gia đình trong mùa cúm.",
+        "image": "https://cdn.tgdd.vn/Files/2020/12/30/1316979/cach-phong-ngua-benh-cum-mua-hieu-qua-202012301540304673.jpg",
+        "content": "Bệnh cúm là một bệnh nhiễm trùng đường hô hấp cấp tính do virus cúm gây ra. Bệnh có khả năng lây lan rất cao qua đường hô hấp, qua các giọt bắn khi người bệnh ho, hắt hơi hoặc qua tiếp xúc với đồ vật bị nhiễm virus.",
+        "author": "Dược sĩ Benzen"
+    },
+    {
+        "title": "Tầm quan trọng của Vitamin D đối với xương khớp",
+        "category": "Dinh dưỡng",
+        "desc": "Vitamin D đóng vai trò then chốt trong việc duy trì mật độ xương và sức mạnh của hệ vận động.",
+        "image": "https://vcdn1-suckhoe.vnecdn.net/2023/05/17/vitamin-d-3844-1684315264.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=G_cR3U3vX3I5Z9X_U3l8Qw",
+        "content": "Vitamin D giúp cơ thể hấp thụ canxi, một trong những thành phần chính của xương. Thiếu vitamin D có thể dẫn đến các bệnh về xương như còi xương ở trẻ em và loãng xương ở người lớn.",
+        "author": "Đội ngũ chuyên gia"
+    },
+    {
+        "title": "Làm thế nào để ngủ ngon hơn mỗi tối?",
+        "category": "Sống khỏe",
+        "desc": "Những thói quen tốt giúp bạn cải thiện chất lượng giấc ngủ và nạp năng lượng sau ngày dài.",
+        "image": "https://cdn.tgdd.vn/Files/2021/04/16/1343793/cach-de-co-giac-ngu-ngon-va-sau-hon-vao-ban-dem-202104161453258529.jpg",
+        "content": "Giấc ngủ đóng vai trò quan trọng trong việc duy trì sức khỏe tổng thể. Để có một giấc ngủ ngon, bạn nên rèn luyện những thói quen tốt trước khi đi ngủ.",
+        "author": "Dược sĩ Tư vấn"
+    },
+    {
+        "title": "Chăm sóc da mặt đúng cách cho người mới bắt đầu",
+        "category": "Làm đẹp",
+        "desc": "Lộ trình chăm sóc da cơ bản nhưng hiệu quả giúp bạn có làn da sáng khỏe.",
+        "image": "https://vcdn1-suckhoe.vnecdn.net/2022/11/15/skincare-8571-1668484834.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=9U_Zq0P_zX9X_U3l8Qw",
+        "content": "Skincare không quá phức tạp nếu bạn biết các bước cơ bản. Hãy bắt đầu bằng cách làm sạch da mỗi tối.",
+        "author": "Chuyên gia làm đẹp"
+    },
+    {
+        "title": "Ăn gì để tăng sức đề kháng mùa dịch?",
+        "category": "Dinh dưỡng",
+        "desc": "Các loại thực phẩm vàng giúp củng cố hệ miễn dịch của bạn.",
+        "image": "https://vcdn1-suckhoe.vnecdn.net/2021/06/15/dinh-duong-7411-1623725455.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=8U_Zq0P_zX9X_U3l8Qw",
+        "content": "Một chế độ ăn uống cân đối, giàu vitamin và khoáng chất là chìa khóa để bảo vệ cơ thể khỏi các tác nhân gây bệnh.",
+        "author": "Dược sĩ Benzen"
+    }
+]

@@ -1,0 +1,74 @@
+[
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 1 (Trụ sở chính)",
+        "address": "123 Đường Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. HCM",
+        "phone": "028 1234 5678",
+        "hours": "06:00 - 23:00",
+        "city": "TP. Hồ Chí Minh",
+        "district": "Quận 1",
+        "coordinates": {
+            "lat": 10.7714,
+            "lng": 106.6934
+        }
+    },
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 2",
+        "address": "456 Đường Cầu Giấy, Phường Dịch Vọng, Quận Cầu Giấy, Hà Nội",
+        "phone": "024 8765 4321",
+        "hours": "07:00 - 22:00",
+        "city": "Hà Nội",
+        "district": "Quận Cầu Giấy",
+        "coordinates": {
+            "lat": 21.0333,
+            "lng": 105.7833
+        }
+    },
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 3",
+        "address": "789 Đường Lê Lợi, Quận Hải Châu, Đà Nẵng",
+        "phone": "0236 555 6666",
+        "hours": "24/7",
+        "city": "Đà Nẵng",
+        "district": "Quận Hải Châu",
+        "coordinates": {
+            "lat": 16.0678,
+            "lng": 108.2235
+        }
+    },
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 4",
+        "address": "12 Đường 3/2, Phường 12, Quận 10, TP. HCM",
+        "phone": "028 3333 4444",
+        "hours": "08:00 - 21:00",
+        "city": "TP. Hồ Chí Minh",
+        "district": "Quận 10",
+        "coordinates": {
+            "lat": 10.7752,
+            "lng": 106.6698
+        }
+    },
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 5",
+        "address": "25 Đường Quang Trung, Phường 10, Quận Gò Vấp, TP. HCM",
+        "phone": "028 5555 6666",
+        "hours": "07:30 - 22:30",
+        "city": "TP. Hồ Chí Minh",
+        "district": "Quận Gò Vấp",
+        "coordinates": {
+            "lat": 10.8267,
+            "lng": 106.6789
+        }
+    },
+    {
+        "name": "Nhà thuốc Benzen - Cơ sở 6",
+        "address": "156 Đường Trần Hưng Đạo, Quận Ninh Kiều, Cần Thơ",
+        "phone": "0292 111 2222",
+        "hours": "08:00 - 21:00",
+        "city": "Cần Thơ",
+        "district": "Quận Ninh Kiều",
+        "coordinates": {
+            "lat": 10.0333,
+            "lng": 105.7833
+        }
+    }
+]
