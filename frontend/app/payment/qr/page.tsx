@@ -1,7 +1,7 @@
 // app/payment/qr/page.tsx
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   QrCode,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-export default function QRPaymentPage() {
+function QRPaymentContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const orderId = searchParams.get("orderId");
@@ -299,8 +299,8 @@ export default function QRPaymentPage() {
                             </p>
                             <p
                               className={`font-medium ${item.highlight
-                                  ? "text-blue-800 text-lg"
-                                  : "text-gray-800"
+                                ? "text-blue-800 text-lg"
+                                : "text-gray-800"
                                 }`}
                             >
                               {item.value}
@@ -410,5 +410,20 @@ Số tiền: ${amount} VND
         </div>
       </div>
     </div>
+  );
+}
+
+export default function QRPaymentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mb-4"></div>
+          <p className="text-gray-600">Đang tải trang thanh toán...</p>
+        </div>
+      }
+    >
+      <QRPaymentContent />
+    </Suspense>
   );
 }
