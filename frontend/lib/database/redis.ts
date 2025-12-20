@@ -1,9 +1,18 @@
 import { Redis } from '@upstash/redis'
 
-export const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-})
+// Initialize Redis conditionally to prevent build errors
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+
+export const redis = (redisUrl && redisToken)
+  ? new Redis({
+    url: redisUrl,
+    token: redisToken,
+  })
+  : new Redis({
+    url: 'https://mock-url.upstash.io',
+    token: 'mock-token',
+  }) // Mock client for build time / missing envs
 
 // Cache helper functions
 export class CacheManager {
