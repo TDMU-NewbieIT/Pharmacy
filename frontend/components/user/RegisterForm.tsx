@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import { X, User, Phone, Mail, Lock, Calendar, MapPin, ArrowRight } from "lucide-react";
+import { X, User, Phone, Mail, Lock, Calendar, MapPin, ArrowRight, CheckCircle, AlertCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface RegisterResult {
   success: boolean;
@@ -61,26 +62,35 @@ const Input = ({
   type = "text",
   value,
   set,
+  required = false,
+  delay = 0,
 }: {
   icon: React.ReactNode;
   placeholder: string;
   type?: string;
   value: string;
   set: (v: string) => void;
+  required?: boolean;
+  delay?: number;
 }) => (
-  <div className="relative">
-    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay, duration: 0.3 }}
+    className="relative group"
+  >
+    <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-emerald-500 transition-colors duration-200">
       {icon}
     </div>
     <input
       type={type}
       placeholder={placeholder}
-      className="w-full border border-gray-200 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:border-green-500 focus:ring-2 focus:ring-green-100 outline-none transition-all duration-200 bg-gray-50 hover:bg-white"
+      className="w-full border border-gray-200 bg-gray-50/50 rounded-xl py-3 pl-11 pr-4 text-sm focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all duration-300 hover:bg-white placeholder:text-gray-400"
       value={value}
       onChange={(e) => set(e.target.value)}
-      required
+      required={required}
     />
-  </div>
+  </motion.div>
 );
 
 export default function RegisterForm({ onChangeMode, onClose }: Props) {
@@ -102,296 +112,267 @@ export default function RegisterForm({ onChangeMode, onClose }: Props) {
     setError(null);
     setSuccess(null);
 
-    if (!agree) return setError("Bạn chưa đồng ý điều khoản!");
-    if (password.length < 6) return setError("Mật khẩu tối thiểu 6 ký tự!");
-    if (password !== confirm) return setError("Mật khẩu không khớp!");
+    if (!agree) return setError("Vui lòng đồng ý với điều khoản sử dụng!");
+    if (password.length < 6) return setError("Mật khẩu phải có ít nhất 6 ký tự!");
+    if (password !== confirm) return setError("Mật khẩu xác nhận không khớp!");
     if (phone.length < 10) return setError("Số điện thoại không hợp lệ!");
 
     const res = await register(name, email, password, phone, gender, birthDate, address);
     if (res.success) {
-      setSuccess("Đăng ký thành công! Chuyển hướng đến đăng nhập...");
-      setTimeout(() => onChangeMode("login"), 1500);
+      setSuccess("Đăng ký thành công! Đang chuyển hướng...");
+      setTimeout(() => onChangeMode("login"), 2000);
     } else setError(res.message ?? "Lỗi đăng ký!");
   };
 
   return (
-    <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex justify-center items-center p-4 z-50">
-      {/* Error/Success Toast */}
-      {error && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-xl bg-red-500 text-white shadow-lg z-50 flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
-          <span className="text-sm font-medium">{error}</span>
-          <button onClick={() => setError(null)} className="ml-2 hover:opacity-80">
-            <X size={16} />
-          </button>
-        </div>
-      )}
-      
-      {success && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-xl bg-green-500 text-white shadow-lg z-50 flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
-          <span className="text-sm font-medium">{success}</span>
-        </div>
-      )}
-
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden relative border border-gray-100">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-700 transition-colors"
-        >
-          <X size={20} />
-        </button>
-
-        <div className="flex">
-          {/* Left Side - Image */}
-          <div className="w-1/2 relative overflow-hidden">
-            <img
-              src="/images/cuahang.jpg"
-              alt="Cửa hàng"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex flex-col justify-end p-6">
-              <div className="text-white">
-                <h1 className="text-2xl font-bold mb-2">Chào mừng bạn!</h1>
-                <p className="text-sm opacity-90 mb-4">
-                  Tham gia cùng chúng tôi để trải nghiệm dịch vụ tốt nhất
-                </p>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                  <span className="text-xs">Đăng ký nhanh chóng</span>
-                </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                  <span className="text-xs">Bảo mật thông tin tuyệt đối</span>
-                </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                  <span className="text-xs">Hỗ trợ 24/7</span>
-                </div>
-              </div>
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      className="bg-white rounded-3xl shadow-2xl overflow-hidden relative flex flex-col md:flex-row max-h-[90vh]"
+    >
+      {/* Messages */}
+      <AnimatePresence>
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            className="absolute top-6 left-0 right-0 z-50 flex justify-center pointer-events-none"
+          >
+            <div className="bg-red-500 text-white px-6 py-3 rounded-full shadow-lg shadow-red-500/30 flex items-center gap-2 pointer-events-auto">
+              <AlertCircle size={18} />
+              <span className="text-sm font-medium">{error}</span>
+              <button onClick={() => setError(null)} className="ml-2 bg-white/20 rounded-full p-1 hover:bg-white/30">
+                <X size={12} />
+              </button>
             </div>
+          </motion.div>
+        )}
+
+        {success && (
+          <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            className="absolute top-6 left-0 right-0 z-50 flex justify-center pointer-events-none"
+          >
+            <div className="bg-emerald-500 text-white px-6 py-3 rounded-full shadow-lg shadow-emerald-500/30 flex items-center gap-2">
+              <CheckCircle size={18} />
+              <span className="text-sm font-medium">{success}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Close Button */}
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/5 hover:bg-black/10 text-gray-500 transition-colors backdrop-blur-sm"
+      >
+        <X size={20} />
+      </button>
+
+      {/* Left Side: Dynamic Visual */}
+      <div className="hidden md:block w-5/12 relative overflow-hidden bg-slate-900">
+        <motion.img
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 10, repeat: Infinity, repeatType: "reverse" }}
+          src="/images/cuahang.jpg"
+          alt="Pharmacy"
+          className="w-full h-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/90 via-slate-900/50 to-emerald-900/90 p-8 flex flex-col justify-between">
+          <div className="text-emerald-400 font-bold tracking-widest text-xs uppercase">Benzen Pharmacy</div>
+
+          <div className="space-y-6">
+            <h1 className="text-4xl font-bold text-white leading-tight">
+              Chăm sóc <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">Sức khỏe</span> <br />
+              Toàn diện
+            </h1>
+            <p className="text-slate-300 text-sm leading-relaxed max-w-xs">
+              Đăng ký thành viên ngay hôm nay để nhận ưu đãi đặc biệt và theo dõi sức khỏe của bạn.
+            </p>
           </div>
 
-          {/* Right Side - Form */}
-          <div className="w-3/5 p-6">
-            <div className="mb-6 text-center">
-              <h2 className="text-2xl font-bold text-green-600 mb-1">ĐĂNG KÝ TÀI KHOẢN</h2>
-              <p className="text-gray-500 text-sm italic">Điền thông tin bên dưới để bắt đầu</p>
+          <div className="flex gap-4">
+            <div className="flex -space-x-3">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-700 flex items-center justify-center text-[10px] text-white font-medium">
+                  {i}k+
+                </div>
+              ))}
             </div>
-
-            <form onSubmit={submit} className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Họ và tên <span className="text-red-500">*</span></label>
-                  <div className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                      <User size={16} />
-                    </div>
-                    <input
-                      type="text"
-                      placeholder="Nguyễn Văn A"
-                      className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Số điện thoại <span className="text-red-500">*</span></label>
-                  <div className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                      <Phone size={16} />
-                    </div>
-                    <input
-                      type="tel"
-                      placeholder="0987 654 321"
-                      className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">Email <span className="text-red-500">*</span></label>
-                <div className="relative">
-                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                    <Mail size={16} />
-                  </div>
-                  <input
-                    type="email"
-                    placeholder="example@email.com"
-                    className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Mật khẩu <span className="text-red-500">*</span></label>
-                  <div className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                      <Lock size={16} />
-                    </div>
-                    <input
-                      type="password"
-                      placeholder="Ít nhất 6 ký tự"
-                      className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Xác nhận mật khẩu <span className="text-red-500">*</span></label>
-                  <div className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                      <Lock size={16} />
-                    </div>
-                    <input
-                      type="password"
-                      placeholder="Nhập lại mật khẩu"
-                      className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                      value={confirm}
-                      onChange={(e) => setConfirm(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Giới tính</label>
-                  <div className="flex gap-1">
-                    {[
-                      { value: "male", label: "Nam" },
-                      { value: "female", label: "Nữ" },
-                      { value: "other", label: "Khác" }
-                    ].map((option) => (
-                      <label
-                        key={option.value}
-                        className={`flex-1 flex items-center justify-center gap-1 p-2 rounded-lg border cursor-pointer transition-all text-xs ${gender === option.value ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 hover:border-gray-300'}`}
-                      >
-                        <input
-                          type="radio"
-                          name="gender"
-                          value={option.value}
-                          checked={gender === option.value}
-                          onChange={(e) => setGender(e.target.value)}
-                          className="sr-only"
-                        />
-                        <span className="font-medium">{option.label}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Ngày sinh</label>
-                  <div className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                      <Calendar size={16} />
-                    </div>
-                    <input
-                      type="date"
-                      className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                      value={birthDate}
-                      onChange={(e) => setBirthDate(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">Địa chỉ</label>
-                <div className="relative">
-                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                    <MapPin size={16} />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
-                    className="w-full border border-gray-200 rounded-lg py-2 pl-9 pr-3 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-100 outline-none transition-all bg-gray-50 hover:bg-white"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="pt-1">
-                <label className="flex items-start gap-2 cursor-pointer">
-                  <div className="relative mt-0.5">
-                    <input
-                      type="checkbox"
-                      checked={agree}
-                      onChange={(e) => setAgree(e.target.checked)}
-                      className="peer sr-only"
-                    />
-                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${agree ? 'bg-green-500 border-green-500' : 'border-gray-300 hover:border-green-400'}`}>
-                      {agree && (
-                        <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-                        </svg>
-                      )}
-                    </div>
-                  </div>
-                  <span className="text-xs text-gray-600 flex-1">
-                    Tôi đồng ý với{' '}
-                    <button type="button" className="text-green-600 hover:text-green-700 font-medium hover:underline">
-                      điều khoản sử dụng
-                    </button>{' '}
-                    và{' '}
-                    <button type="button" className="text-green-600 hover:text-green-700 font-medium hover:underline">
-                      chính sách bảo mật
-                    </button>
-                  </span>
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading || !agree}
-                className={`w-full py-2.5 rounded-lg font-bold text-sm transition-all duration-300 mt-4 flex items-center justify-center gap-2 ${loading || !agree ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 shadow-md hover:shadow-green-200'}`}
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Đang tạo tài khoản...
-                  </>
-                ) : (
-                  <>
-                    Hoàn tất đăng ký
-                    <ArrowRight size={14} />
-                  </>
-                )}
-              </button>
-            </form>
-
-            <div className="mt-6 pt-4 border-t border-gray-100 text-center">
-              <p className="text-gray-600 text-xs">
-                Đã có tài khoản?{' '}
-                <button
-                  onClick={() => onChangeMode("login")}
-                  className="font-semibold text-green-600 hover:text-green-700 hover:underline transition-colors"
-                >
-                  Đăng nhập ngay
-                </button>
-              </p>
+            <div className="text-xs text-emerald-400 font-medium flex items-center">
+              Khách hàng tin dùng
             </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Right Side: Form */}
+      <div className="w-full md:w-7/12 p-8 md:p-10 bg-white overflow-y-auto custom-scrollbar">
+        <div className="max-w-md mx-auto">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-800">Tạo tài khoản mới</h2>
+            <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
+              <span>Đã có tài khoản?</span>
+              <button
+                onClick={() => onChangeMode("login")}
+                className="text-emerald-600 font-semibold hover:underline"
+              >
+                Đăng nhập
+              </button>
+            </div>
+          </div>
+
+          <form onSubmit={submit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                icon={<User size={18} />}
+                placeholder="Họ và tên"
+                value={name}
+                set={setName}
+                required
+                delay={0.1}
+              />
+              <Input
+                icon={<Phone size={18} />}
+                placeholder="Số điện thoại"
+                value={phone}
+                set={setPhone}
+                type="tel"
+                required
+                delay={0.15}
+              />
+            </div>
+
+            <Input
+              icon={<Mail size={18} />}
+              placeholder="Địa chỉ Email"
+              value={email}
+              set={setEmail}
+              type="email"
+              required
+              delay={0.2}
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                icon={<Lock size={18} />}
+                placeholder="Mật khẩu"
+                value={password}
+                set={setPassword}
+                type="password"
+                required
+                delay={0.25}
+              />
+              <Input
+                icon={<Lock size={18} />}
+                placeholder="Nhập lại mật khẩu"
+                value={confirm}
+                set={setConfirm}
+                type="password"
+                required
+                delay={0.3}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                className="relative"
+              >
+                <div className="flex bg-gray-50/50 rounded-xl p-1 border border-gray-200">
+                  {[
+                    { value: "male", label: "Nam" },
+                    { value: "female", label: "Nữ" },
+                    { value: "other", label: "Khác" }
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setGender(option.value)}
+                      className={`flex-1 py-2 text-sm rounded-lg transition-all duration-200 font-medium ${gender === option.value
+                          ? 'bg-white text-emerald-600 shadow-sm border border-gray-100'
+                          : 'text-gray-500 hover:bg-gray-100'
+                        }`}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+
+              <Input
+                icon={<Calendar size={18} />}
+                placeholder="Ngày sinh"
+                value={birthDate}
+                set={setBirthDate}
+                type="date"
+                delay={0.35}
+              />
+            </div>
+
+            <Input
+              icon={<MapPin size={18} />}
+              placeholder="Địa chỉ giao hàng"
+              value={address}
+              set={setAddress}
+              delay={0.4}
+            />
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="pt-2"
+            >
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <div className="relative mt-0.5">
+                  <input
+                    type="checkbox"
+                    checked={agree}
+                    onChange={(e) => setAgree(e.target.checked)}
+                    className="sr-only"
+                  />
+                  <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all duration-200 ${agree ? 'bg-emerald-500 border-emerald-500' : 'border-gray-300 group-hover:border-emerald-400'}`}>
+                    <CheckCircle className={`w-3.5 h-3.5 text-white transition-transform duration-200 ${agree ? 'scale-100' : 'scale-0'}`} />
+                  </div>
+                </div>
+                <div className="text-xs text-gray-500 leading-relaxed">
+                  Tôi đồng ý với <a href="#" className="text-emerald-600 font-medium hover:underline">Điều khoản sử dụng</a> và <a href="#" className="text-emerald-600 font-medium hover:underline">Chính sách bảo mật</a> của Benzen Pharmacy
+                </div>
+              </label>
+            </motion.div>
+
+            <motion.button
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              type="submit"
+              disabled={loading}
+              className={`w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all duration-300 ${loading
+                  ? 'bg-gray-400 cursor-not-allowed transform-none'
+                  : 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 hover:shadow-emerald-500/30 hover:-translate-y-0.5'
+                }`}
+            >
+              {loading ? (
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <>
+                  Đăng ký tài khoản
+                  <ArrowRight size={18} />
+                </>
+              )}
+            </motion.button>
+          </form>
+        </div>
+      </div>
+    </motion.div>
   );
 }

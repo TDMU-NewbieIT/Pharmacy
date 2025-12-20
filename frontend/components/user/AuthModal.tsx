@@ -22,28 +22,28 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
   return (
     <Transition show={isOpen} as={React.Fragment}>
-    <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-      onClick={onClose}
-    >
-      <Transition.Child
-        enter="transition duration-200 transform"
-        enterFrom="opacity-0 scale-95"
-        enterTo="opacity-100 scale-100"
-        leave="transition duration-150 transform"
-        leaveFrom="opacity-100 scale-100"
-        leaveTo="opacity-0 scale-95"
+      <div
+        className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+        onClick={onClose}
       >
-        <div
-          className="relative w-[700px] max-w-full mx-4"
-          onClick={(e) => e.stopPropagation()}
+        <Transition.Child
+          enter="transition duration-200 transform"
+          enterFrom="opacity-0 scale-95"
+          enterTo="opacity-100 scale-100"
+          leave="transition duration-150 transform"
+          leaveFrom="opacity-100 scale-100"
+          leaveTo="opacity-0 scale-95"
         >
-          {mode === "login" && <LoginForm onChangeMode={setMode} onClose={onClose} />}
-          {mode === "register" && <RegisterForm onChangeMode={setMode} onClose={onClose} />}
-          {mode === "forgot" && <ForgotPasswordForm onChangeMode={setMode} onClose={onClose} />}
-        </div>
-      </Transition.Child>
-    </div>
-  </Transition>
+          <div
+            className={`relative max-w-full mx-4 transition-all duration-300 ${mode === 'register' ? 'w-[900px]' : 'w-[500px]'}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {mode === "login" && <LoginForm onChangeMode={setMode} onClose={onClose} />}
+            {mode === "register" && <RegisterForm onChangeMode={setMode} onClose={onClose} />}
+            {mode === "forgot" && <ForgotPasswordForm onChangeMode={setMode} onClose={onClose} />}
+          </div>
+        </Transition.Child>
+      </div>
+    </Transition>
   );
 }
