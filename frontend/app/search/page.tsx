@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -62,7 +62,7 @@ interface FilterState {
   viewMode: 'grid' | 'list';
 }
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -101,22 +101,22 @@ export default function SearchPage() {
     if (!url || url.trim() === '') {
       return "/images/default-product.png";
     }
-    
+
     // URL đầy đủ
     if (url.startsWith('http')) {
       return url;
     }
-    
+
     // Base64 image
     if (url.startsWith('data:image')) {
       return url;
     }
-    
+
     // Đường dẫn tương đối
     if (url.startsWith('/')) {
       return `${API_BASE_URL}${url}`;
     }
-    
+
     // Tên file
     return `${API_BASE_URL}/uploads/${url}`;
   };
@@ -126,33 +126,33 @@ export default function SearchPage() {
     if (!image) {
       return "/images/default-product.png";
     }
-    
+
     // Nếu là mảng
     if (Array.isArray(image)) {
       if (image.length === 0) {
         return "/images/default-product.png";
       }
-      
+
       const firstImage = image[0];
-      
+
       // Nếu phần tử đầu là string
       if (typeof firstImage === 'string') {
         return processImageUrl(firstImage);
       }
-      
+
       // Nếu phần tử đầu là object có url
       if (typeof firstImage === 'object' && firstImage) {
         return processImageUrl(firstImage);
       }
-      
+
       return "/images/default-product.png";
     }
-    
+
     // Nếu là string
     if (typeof image === 'string') {
       return processImageUrl(image);
     }
-    
+
     return "/images/default-product.png";
   };
 
@@ -199,7 +199,7 @@ export default function SearchPage() {
         }
 
         console.log("Products data received:", productsData.length, "items");
-        
+
         // Debug thông tin ảnh
         if (productsData.length > 0) {
           console.log("First product:", {
@@ -451,7 +451,7 @@ export default function SearchPage() {
   const handleAddToCart = async (product: Product, e: React.MouseEvent) => {
     e.stopPropagation(); // Ngăn click vào sản phẩm
     e.preventDefault(); // Ngăn chuyển trang
-    
+
     try {
       const productId = typeof product._id === 'string' ? product._id : String(product._id);
 
@@ -587,8 +587,8 @@ export default function SearchPage() {
                           handleFilterChange('categories', newCategories);
                         }}
                         className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-left transition-all ${filter.categories.includes(cat)
-                            ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 text-green-700 font-semibold'
-                            : 'hover:bg-gray-50 border border-gray-200'
+                          ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 text-green-700 font-semibold'
+                          : 'hover:bg-gray-50 border border-gray-200'
                           }`}
                       >
                         <span>{cat}</span>
@@ -680,8 +680,8 @@ export default function SearchPage() {
                       key={rating}
                       onClick={() => handleFilterChange('rating', filter.rating === rating ? 0 : rating)}
                       className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl transition-all ${filter.rating === rating
-                          ? 'bg-yellow-50 border-2 border-yellow-200'
-                          : 'hover:bg-gray-50 border border-gray-200'
+                        ? 'bg-yellow-50 border-2 border-yellow-200'
+                        : 'hover:bg-gray-50 border border-gray-200'
                         }`}
                     >
                       <div className="flex">
@@ -817,7 +817,7 @@ export default function SearchPage() {
                         </div>
 
                         <div className="absolute top-4 right-4 z-10">
-                          <button 
+                          <button
                             className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-colors shadow-lg"
                             onClick={(e) => {
                               e.preventDefault();
@@ -836,7 +836,7 @@ export default function SearchPage() {
                           onError={(e) => handleImageError(e, product.name)}
                           loading="lazy"
                         />
-                        
+
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
                       </div>
 
@@ -942,8 +942,8 @@ export default function SearchPage() {
                             key={pageNum}
                             onClick={() => setCurrentPage(pageNum)}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg font-medium ${currentPage === pageNum
-                                ? 'bg-green-600 text-white'
-                                : 'border border-gray-300 hover:bg-gray-50'
+                              ? 'bg-green-600 text-white'
+                              : 'border border-gray-300 hover:bg-gray-50'
                               }`}
                           >
                             {pageNum}
@@ -1101,5 +1101,20 @@ export default function SearchPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mb-4"></div>
+          <p className="text-gray-600">Đang tải kết quả tìm kiếm...</p>
+        </div>
+      }
+    >
+      <SearchContent />
+    </Suspense>
   );
 }
